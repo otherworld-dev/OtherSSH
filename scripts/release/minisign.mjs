@@ -1,5 +1,5 @@
 // Minisign-format keys and signatures for update installers, in plain Node so a release needs
-// no extra tools. The format matches Tauri's updater and the Otherworld Services feed:
+// no extra tools. The format matches Tauri's updater and the OWS feed:
 // signatures are prehashed ("ED": Ed25519 over the BLAKE2b-512 of the file), and both the
 // public key and the signature travel as the base64 of their whole text file.
 // The app's side of this is src/main/updates/minisign.ts.

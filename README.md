@@ -58,7 +58,7 @@ do in a terminal. No credentials are ever stored by OtherSSH.
   assistants" ticked in their settings (off by default), and only with key or
   agent login. A tab's dot turns amber while an AI is typing into it, and
   Settings lists what it did recently.
-- **Updates itself** — checks the Otherworld Services feed every few hours and
+- **Updates itself** — checks the Otherworld Web Services (OWS) feed every few hours and
   installs signed updates quietly when you close it, or while you're away with no
   connections open. Settings has the mode (automatic, ask, or off), a beta
   channel, and "Check for updates".

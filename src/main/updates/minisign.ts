@@ -2,7 +2,7 @@ import { createPublicKey, verify } from 'node:crypto';
 import { blake2b } from '@noble/hashes/blake2b';
 
 // Update installers are signed in minisign's format, the same one Tauri's
-// updater and the Otherworld Services feed use: the feed's `signature` is the
+// updater and the OWS feed use: the feed's `signature` is the
 // base64 of a whole .sig file, and the app carries the base64 of the matching
 // public key file. Electron's BoringSSL has Ed25519 but not BLAKE2b, hence noble.
 

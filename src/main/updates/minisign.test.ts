@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { parsePublicKey, signedFileName, verifySignature } from './minisign';
 
 // Made with `tauri signer generate` / `tauri signer sign` (throwaway key), so this proves the
-// format matches what Tauri and the Otherworld Services feed use.
+// format matches what Tauri and the OWS feed use.
 const TAURI_PUB =
   'dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDZGOTc2N0Q5ODk2NUU1NDYKUldSRzVXV0oyV2VYYjd0UGYzeERzQmhkaTl4WjhFS2o4NFo1bTVoQ29LaUsrYXE3d1hxc3hIYjEK';
 const TAURI_SIG =

@@ -25,7 +25,7 @@ import {
   type Wait,
 } from './rules';
 
-// Checks the Otherworld Services feed soon after start and every four hours,
+// Checks the OWS feed soon after start and every four hours,
 // downloads a newer release into memory, checks its minisign signature against
 // the key built into the app, then installs it the way the update mode says:
 // on quit, while the user is away with nothing open, or when they choose
