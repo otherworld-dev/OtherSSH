@@ -4,6 +4,22 @@ All notable changes to OtherSSH are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+## [0.3.2] - 2026-12-23
+
+### Added
+- See what an AI is running: commands it runs in the background now show live in a read-only
+  "AI: name" tab for that session, with the output as it arrives and the exit code at the end. The
+  tab opens behind the one you're in. Turn it off with "Show AI commands in a tab as they run" in
+  Settings.
+
+### Fixed
+- An AI tool that connected without the token was told to sign in, and the sign-in then failed,
+  because OtherSSH answered "401". It now answers "403" with what to do: add the header
+  "Authorization: Bearer <token>". Settings shows the header name and value as separate rows with
+  their own Copy buttons, and "How to connect an AI assistant" explains the sign-in message.
+
 ## [0.3.1] - 2026-11-23
 
 ### Changed
@@ -48,6 +64,7 @@ All notable changes to OtherSSH are documented here. The format is based on
 - SSHIT is now called OtherSSH, with a new icon and the Otherworld colours. Saved sessions and
   settings are carried over on first start.
 
+[0.3.2]: https://github.com/otherworld-dev/OtherSSH/releases/tag/v0.3.2
 [0.3.1]: https://github.com/otherworld-dev/OtherSSH/releases/tag/v0.3.1
 [0.3.0]: https://github.com/otherworld-dev/OtherSSH/releases/tag/v0.3.0
 [0.2.0]: https://github.com/otherworld-dev/OtherSSH/releases/tag/v0.2.0

@@ -10,7 +10,7 @@
 //    in OTHERSSH_UPDATER_KEY or ~/.otherworld/otherssh-updater.key, with its password from
 //    OTHERSSH_UPDATER_KEY_PASSWORD or <key file>.password.txt. Neither is ever printed.
 // 3. Copies the installer to <out>/<version>/ and writes <out>/latest.json, the manifest.
-// 4. With --publish, uploads the installer to Otherworld Services and then publishes the
+// 4. With --publish, uploads the installer to OWS and then publishes the
 //    release on --channel (default stable) to --rollout percent of installs (default 100),
 //    through publish.mjs. A failed upload stops it before anything is published. The admin
 //    token comes from OTHERWORLD_ADMIN_TOKEN or ~/.otherworld/admin-token, is never printed, and is

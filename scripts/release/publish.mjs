@@ -1,7 +1,7 @@
-// The Otherworld Services admin API, as build.mjs uses it for `--publish`: upload the
+// The OWS admin API, as build.mjs uses it for `--publish`: upload the
 // installers, then publish the release. Kept apart so the request shapes are easy to adjust.
 //
-// The shapes follow the Otherworld Services `updates` admin API (v0.4.0, see its README);
+// The shapes follow the OWS `updates` admin API (v0.4.0, see its README);
 // build.mjs only relies on `uploadInstaller` and `publishRelease` throwing on any failure.
 //
 // The token comes from OTHERWORLD_ADMIN_TOKEN, or failing that the file ~/.otherworld/admin-token,

@@ -67,6 +67,7 @@ const api: OtherSshApi = {
   newMcpToken: () => ipcRenderer.invoke('mcp:newToken'),
   onMcpStatus: (cb) => subscribe('mcp:status', cb),
   onMcpActivity: (cb) => subscribe('mcp:activity', cb),
+  onMcpCommand: (cb) => subscribe('mcp:command', cb),
   onMcpRequest: (cb) => subscribe('mcp:request', cb),
   replyMcp: (requestId, ok, value) => ipcRenderer.send('mcp:reply', requestId, ok, value),
 };

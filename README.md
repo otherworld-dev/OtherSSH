@@ -56,9 +56,10 @@ do in a terminal. No credentials are ever stored by OtherSSH.
   tab's screen, type into it, run a one-off command in the background, upload
   files and close tabs. It can only do those things on sessions with "Allow AI
   assistants" ticked in their settings (off by default), and only with key or
-  agent login. A tab's dot turns amber while an AI is typing into it, and
-  Settings lists what it did recently.
-- **Updates itself** — checks the Otherworld Services feed every few hours and
+  agent login. Commands it runs in the background show up live, output and all,
+  in a read-only "AI: name" tab (Settings can turn that off). A tab's dot turns
+  amber while an AI is using it, and Settings lists what it did recently.
+- **Updates itself** — checks the Otherworld Web Services (OWS) feed every few hours and
   installs signed updates quietly when you close it, or while you're away with no
   connections open. Settings has the mode (automatic, ask, or off), a beta
   channel, and "Check for updates".

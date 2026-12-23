@@ -26,7 +26,8 @@ export class TabBar {
     private readonly hooks: TabBarHooks,
   ) {}
 
-  add(title: string, view: TerminalView): Tab {
+  /** `background` leaves the current tab and the keyboard focus where they are. */
+  add(title: string, view: TerminalView, background = false): Tab {
     const el = document.createElement('div');
     el.className = 'tab';
     el.setAttribute('role', 'tab');
@@ -68,7 +69,8 @@ export class TabBar {
     this.barEl.appendChild(el);
     view.mount(this.terminalsEl);
     this.tabs.push(tab);
-    this.activate(tab);
+    if (!background) this.activate(tab);
+    else if (!this.active) this.activate(tab, false);
     return tab;
   }
 
@@ -84,7 +86,7 @@ export class TabBar {
     }
   }
 
-  activate(tab: Tab | null): void {
+  activate(tab: Tab | null, focus = true): void {
     if (this.active && this.active !== tab) {
       this.active.el.classList.remove('active');
       this.active.view.hide();
@@ -94,7 +96,7 @@ export class TabBar {
     if (tab) {
       tab.el.classList.add('active');
       this.setActivity(tab, false);
-      tab.view.show();
+      tab.view.show(focus);
       tab.el.scrollIntoView({ inline: 'nearest', block: 'nearest' });
     }
     this.hooks.onActivate(tab);

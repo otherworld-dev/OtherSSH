@@ -12,6 +12,7 @@ export const DEFAULT_SETTINGS: Settings = {
   updateChannel: 'stable',
   mcpEnabled: false,
   mcpPort: DEFAULT_MCP_PORT,
+  mcpShowCommands: true,
 };
 
 type Listener = (settings: Settings) => void;
@@ -52,6 +53,7 @@ function normalise(settings: Settings): Settings {
   const out: Settings = { ...settings, updateMode: parseMode(settings.updateMode), updateChannel: parseChannel(settings.updateChannel) };
   if (!out.sshPath?.trim()) delete out.sshPath;
   out.mcpEnabled = out.mcpEnabled === true;
+  out.mcpShowCommands = out.mcpShowCommands !== false;
   if (!validPort(out.mcpPort)) out.mcpPort = DEFAULT_MCP_PORT;
   if (typeof out.mcpToken !== 'string' || !out.mcpToken) delete out.mcpToken;
   return out;

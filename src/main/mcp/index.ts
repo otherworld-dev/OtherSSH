@@ -8,6 +8,7 @@ import type { SessionStore } from '../session-store';
 import type { SettingsStore } from '../settings';
 import type { Transfers } from '../transfer';
 import type { WindowManager } from '../windows';
+import { createCommandFeed } from './feed';
 import { startMcpServer, type McpHttpServer } from './server';
 import { createMcpTools, McpToolError } from './tools';
 
@@ -65,6 +66,19 @@ export function createMcpController(deps: McpControllerDeps) {
     return owner;
   };
 
+  const feed = createCommandFeed({
+    enabled: () => deps.settings.get().mcpShowCommands,
+    target: (previous) => {
+      if (previous !== undefined && deps.windows()?.has(previous)) return previous;
+      return deps.windows()?.noticeTarget()?.webContents.id ?? null;
+    },
+    send: (wcId, event) => {
+      const win = deps.windows()?.get(wcId)?.win;
+      if (win && !win.isDestroyed()) win.webContents.send('mcp:command', event);
+    },
+    now: () => Date.now(),
+  });
+
   const tools = createMcpTools({
     profiles: () => deps.profiles.list(),
     sessions: () => deps.sessions.list(),
@@ -84,7 +98,17 @@ export function createMcpController(deps: McpControllerDeps) {
       if (owner === null) deps.sessions.close(sessionId);
       else await ask(owner, { kind: 'close', sessionId }, 10_000);
     },
-    runCommand: (profile, command, timeoutMs) => deps.transfers.command(profile, command, timeoutMs),
+    runCommand: async (profile, command, timeoutMs) => {
+      const shown = feed.start(profile, command);
+      try {
+        const result = await deps.transfers.command(profile, command, timeoutMs, shown?.data);
+        shown?.end(result);
+        return result;
+      } catch (err) {
+        shown?.end(err instanceof Error ? err : new Error(String(err)));
+        throw err;
+      }
+    },
     upload: (profile, paths, dir) => deps.transfers.upload(profile, paths, dir),
     checkLocalPath: async (path) => {
       if (!isAbsolute(path) || hasControlChars(path)) throw new McpToolError(`"${path}" is not an absolute local path.`);

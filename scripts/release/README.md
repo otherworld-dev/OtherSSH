@@ -1,7 +1,7 @@
 # Releasing OtherSSH
 
-These scripts build a signed Windows installer and publish it to the Otherworld Services update
-feed, which OtherSSH checks for updates. The updater is a port of OtherLook's (see its
+These scripts build a signed Windows installer and publish it to the Otherworld Web Services
+(OWS) update feed, which OtherSSH checks for updates. The updater is a port of OtherLook's (see its
 `scripts/release/README.md`): the same feed, the same minisign signatures, the
 same channels and staged rollouts, and the same rules for installing quietly. The code is in
 `src/main/updates/`.
@@ -9,7 +9,7 @@ same channels and staged rollouts, and the same rules for installing quietly. Th
 | File | What it does |
 | --- | --- |
 | `build.mjs` | Builds the app and installer, signs the installer for the updater, writes `latest.json` and, with `--publish`, uploads and publishes the release |
-| `publish.mjs` | The Otherworld Services admin API calls `--publish` makes (upload, then publish) |
+| `publish.mjs` | The OWS admin API calls `--publish` makes (upload, then publish) |
 | `minisign.mjs` | Makes keys and signatures in minisign's format, in plain Node |
 | `keygen.mjs` | Makes the updater signing key, once |
 
@@ -43,7 +43,7 @@ For CI, put the key file somewhere and set `OTHERSSH_UPDATER_KEY` to its path an
    `dist/updates/latest.json` and `dist/updates/<version>/OtherSSH_<version>_x64-setup.exe`.
    Use `--notes-file` for longer notes. The notes appear in the "OtherSSH was updated" message
    after the update installs.
-3. Publish. Add `--publish` to upload the installer to Otherworld Services and then publish the
+3. Publish. Add `--publish` to upload the installer to OWS and then publish the
    release:
 
    ```
@@ -60,11 +60,11 @@ For CI, put the key file somewhere and set `OTHERSSH_UPDATER_KEY` to its path an
    printed, and `--publish` checks it, `--channel` and `--rollout` before building.
 
    Widen a staged rollout or pull a bad release from the "Desktop updates" section of the
-   Otherworld Services admin page, or with its CLI
+   OWS admin page, or with its CLI
    (`npm run keys -- rollout|yank|unyank --app otherssh --version <v>`).
 
 The feed only answers for apps it knows, so `otherssh` has to be listed in `UPDATE_APPS`
-(`src/services/updates/apps.ts` in Otherworld Services) and deployed before the first publish.
+(`src/services/updates/apps.ts` in the otherworld-web-services repo) and deployed before the first publish.
 
 ## How updates install
 

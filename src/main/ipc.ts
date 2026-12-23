@@ -361,6 +361,7 @@ function sanitizeSettingsPatch(raw: unknown): Partial<Settings> {
   if (p['updateMode'] === 'auto' || p['updateMode'] === 'ask' || p['updateMode'] === 'off') out.updateMode = p['updateMode'];
   if (p['updateChannel'] === 'stable' || p['updateChannel'] === 'beta') out.updateChannel = p['updateChannel'];
   if (typeof p['mcpEnabled'] === 'boolean') out.mcpEnabled = p['mcpEnabled'];
+  if (typeof p['mcpShowCommands'] === 'boolean') out.mcpShowCommands = p['mcpShowCommands'];
   if (validPort(p['mcpPort'])) out.mcpPort = p['mcpPort'];
   if (typeof p['scrollback'] === 'number' && p['scrollback'] >= 0 && p['scrollback'] <= 1_000_000) out.scrollback = Math.round(p['scrollback']);
   return out;

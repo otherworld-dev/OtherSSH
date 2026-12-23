@@ -1,4 +1,4 @@
-import type { Adoption, McpRendererRequest, QuickTarget, SessionProfile, UpdateNotice } from '../shared/types';
+import type { Adoption, McpCommandEvent, McpRendererRequest, QuickTarget, SessionProfile, UpdateNotice } from '../shared/types';
 import { isLocalProcessTitle } from '../shared/titles';
 import { ProfileForm } from './profile-form';
 import { SettingsForm } from './settings-form';
@@ -345,6 +345,60 @@ async function boot(): Promise<void> {
         aiTimers.delete(sessionId);
         tabs.bySession(sessionId)?.el.classList.remove('ai');
       }, 5000),
+    );
+  });
+
+  /** Read-only tabs showing the commands AIs run in the background, by saved session. */
+  const commandTabs = new Map<string, Tab>();
+  const commandTimers = new Map<Tab, number>();
+
+  function commandTab(profileId: string, name: string): Tab {
+    const title = `AI: ${name}`;
+    const existing = commandTabs.get(profileId);
+    if (existing && tabs.all().includes(existing)) {
+      if (existing.title !== title) tabs.setTitle(existing, title);
+      return existing;
+    }
+    const view = new TerminalView(
+      settings,
+      undefined, // nothing here comes through ConPTY
+      {
+        onInput: () => undefined,
+        onResize: () => undefined,
+        onTitle: () => undefined, // output must not rename the tab
+        onShortcut: handleShortcut,
+        onCloseRequest: () => undefined,
+        onReconnectRequest: () => undefined,
+        readClipboard: () => api.readClipboard(),
+        writeClipboard: (text) => api.writeClipboard(text),
+        openExternal: (url) => api.openExternal(url),
+        onDropFiles: () => undefined,
+      },
+      true,
+    );
+    const tab = tabs.add(title, view, true);
+    commandTabs.set(profileId, tab);
+    return tab;
+  }
+
+  api.onMcpCommand((event: McpCommandEvent) => {
+    // Closing the tab hides the rest of that command; the next one brings it back.
+    const known = commandTabs.get(event.profileId);
+    const tab = event.kind === 'start' ? commandTab(event.profileId, event.name) : known && tabs.all().includes(known) ? known : undefined;
+    if (!tab) return;
+    tab.view.write(event.text);
+    if (tab !== tabs.current) tabs.setActivity(tab, true);
+    window.clearTimeout(commandTimers.get(tab));
+    commandTimers.delete(tab);
+    tab.el.classList.add('ai');
+    if (event.kind !== 'end') return;
+    // Linger a moment, or a quick command would only flicker.
+    commandTimers.set(
+      tab,
+      window.setTimeout(() => {
+        commandTimers.delete(tab);
+        tab.el.classList.remove('ai');
+      }, 2000),
     );
   });
 
