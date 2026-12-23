@@ -6,6 +6,8 @@ All notable changes to OtherSSH are documented here. The format is based on
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-23
+
 ### Added
 - See what an AI is running: commands it runs in the background now show live in a read-only
   "AI: name" tab for that session, with the output as it arrives and the exit code at the end. The
@@ -62,6 +64,7 @@ All notable changes to OtherSSH are documented here. The format is based on
 - SSHIT is now called OtherSSH, with a new icon and the Otherworld colours. Saved sessions and
   settings are carried over on first start.
 
+[0.3.2]: https://github.com/otherworld-dev/OtherSSH/releases/tag/v0.3.2
 [0.3.1]: https://github.com/otherworld-dev/OtherSSH/releases/tag/v0.3.1
 [0.3.0]: https://github.com/otherworld-dev/OtherSSH/releases/tag/v0.3.0
 [0.2.0]: https://github.com/otherworld-dev/OtherSSH/releases/tag/v0.2.0
