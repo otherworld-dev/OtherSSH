@@ -96,7 +96,7 @@ if (!app.requestSingleInstanceLock()) {
 app.on('window-all-closed', () => app.quit());
 
 /** Run scp/ssh without a console window, collecting output. Never rejects: a spawn error becomes stderr. */
-function runTool(file: string, args: string[], input?: string, timeoutMs?: number): Promise<RunResult> {
+function runTool(file: string, args: string[], input?: string, timeoutMs?: number, onOutput?: (chunk: string) => void): Promise<RunResult> {
   return new Promise((resolve) => {
     const child = spawn(file, args, { windowsHide: true, cwd: os.homedir(), stdio: ['pipe', 'pipe', 'pipe'] });
     let stdout = '';
@@ -108,8 +108,14 @@ function runTool(file: string, args: string[], input?: string, timeoutMs?: numbe
           child.kill();
         }, timeoutMs)
       : undefined;
-    child.stdout.setEncoding('utf8').on('data', (d: string) => (stdout += d));
-    child.stderr.setEncoding('utf8').on('data', (d: string) => (stderr += d));
+    child.stdout.setEncoding('utf8').on('data', (d: string) => {
+      stdout += d;
+      onOutput?.(d);
+    });
+    child.stderr.setEncoding('utf8').on('data', (d: string) => {
+      stderr += d;
+      onOutput?.(d);
+    });
     child.on('error', (err) => {
       clearTimeout(timer);
       resolve({ code: -1, stdout, stderr: `${stderr}\n${err.message}` });

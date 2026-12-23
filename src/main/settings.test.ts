@@ -45,6 +45,16 @@ describe('SettingsStore', () => {
     expect(store.get().sshPath).toBeUndefined();
   });
 
+  it('shows AI commands unless that was switched off', async () => {
+    const store = new SettingsStore(file);
+    await store.load();
+    expect(store.get().mcpShowCommands).toBe(true);
+    await store.update({ mcpShowCommands: false });
+    const again = new SettingsStore(file);
+    await again.load();
+    expect(again.get().mcpShowCommands).toBe(false);
+  });
+
   it('keeps the MCP server off by default and repairs a bad port or token from the file', async () => {
     await writeFile(file, JSON.stringify({ mcpEnabled: 'yes', mcpPort: 80, mcpToken: '' }), 'utf8');
     const store = new SettingsStore(file);

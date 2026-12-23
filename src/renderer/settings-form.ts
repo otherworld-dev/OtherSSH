@@ -97,6 +97,7 @@ export class SettingsForm {
     void this.updates.status().then((status) => this.showStatus(status));
     this.current = settings;
     this.q<HTMLInputElement>('#st-mcp-enabled').checked = settings.mcpEnabled;
+    this.q<HTMLInputElement>('#st-mcp-show').checked = settings.mcpShowCommands;
     this.field('st-mcp-port').value = String(settings.mcpPort);
     this.showConnection();
     void this.mcp.status().then((status) => this.showMcp(status));
@@ -117,6 +118,7 @@ export class SettingsForm {
     patch.updateMode = this.q<HTMLSelectElement>('#st-update-mode').value as UpdateMode;
     patch.updateChannel = this.q<HTMLSelectElement>('#st-update-channel').value as UpdateChannel;
     patch.mcpEnabled = this.q<HTMLInputElement>('#st-mcp-enabled').checked;
+    patch.mcpShowCommands = this.q<HTMLInputElement>('#st-mcp-show').checked;
     const port = Number(this.field('st-mcp-port').value);
     if (Number.isInteger(port) && port >= 1024 && port <= 65535) patch.mcpPort = port;
     return patch;

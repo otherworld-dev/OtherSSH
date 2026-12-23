@@ -6,6 +6,12 @@ All notable changes to OtherSSH are documented here. The format is based on
 
 ## [Unreleased]
 
+### Added
+- See what an AI is running: commands it runs in the background now show live in a read-only
+  "AI: name" tab for that session, with the output as it arrives and the exit code at the end. The
+  tab opens behind the one you're in. Turn it off with "Show AI commands in a tab as they run" in
+  Settings.
+
 ### Fixed
 - An AI tool that connected without the token was told to sign in, and the sign-in then failed,
   because OtherSSH answered "401". It now answers "403" with what to do: add the header

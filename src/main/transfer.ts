@@ -19,8 +19,11 @@ export interface RunResult {
 export interface TransferDeps {
   resolveSsh(): string | null;
   exists(path: string): boolean;
-  /** `timeoutMs` kills the tool and resolves with `timedOut` once it has run that long. */
-  run(file: string, args: string[], input?: string, timeoutMs?: number): Promise<RunResult>;
+  /**
+   * `timeoutMs` kills the tool and resolves with `timedOut` once it has run that long.
+   * `onOutput` gets stdout and stderr as they arrive.
+   */
+  run(file: string, args: string[], input?: string, timeoutMs?: number, onOutput?: (chunk: string) => void): Promise<RunResult>;
   newId?(): string;
 }
 
@@ -217,8 +220,8 @@ export function createTransfers(deps: TransferDeps) {
   };
 
   /** One command on the server, no terminal, no stdin; for the MCP run_command. Never throws for a non-zero exit. */
-  const command = (profile: SessionProfile, cmd: string, timeoutMs: number): Promise<RunResult> =>
-    tracked(async () => deps.run(tool('ssh'), sshExecArgs(profile, cmd), '', timeoutMs));
+  const command = (profile: SessionProfile, cmd: string, timeoutMs: number, onOutput?: (chunk: string) => void): Promise<RunResult> =>
+    tracked(async () => deps.run(tool('ssh'), sshExecArgs(profile, cmd), '', timeoutMs, onOutput));
 
   return {
     command,

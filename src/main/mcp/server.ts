@@ -111,7 +111,8 @@ export function buildMcpServer(tools: McpTools, version: string): McpServer {
     'run_command',
     {
       description:
-        'Run one shell command on a saved session in the background (no tab, no terminal, no stdin) and return its exit code and output. ' +
+        'Run one shell command on a saved session in the background (no terminal, no stdin) and return its exit code and output. ' +
+        'The user can watch the command and its output live in a read-only tab. ' +
         'Logs in with key or agent only; a host that needs a typed password fails.',
       inputSchema: {
         session,

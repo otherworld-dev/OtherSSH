@@ -81,12 +81,14 @@ export class TerminalView {
   /** Per-session zoom in font-size steps, on top of the settings value. */
   private zoom = 0;
 
-  constructor(settings: Settings, windowsBuildNumber: number | undefined, private readonly hooks: TerminalViewHooks) {
+  constructor(settings: Settings, windowsBuildNumber: number | undefined, private readonly hooks: TerminalViewHooks, private readonly readOnly = false) {
     this.element.className = 'term-host';
     this.baseFontSize = settings.fontSize;
     this.term = new Terminal({
       allowProposedApi: true,
-      cursorBlink: true,
+      cursorBlink: !readOnly,
+      disableStdin: readOnly,
+      convertEol: readOnly, // plain command output, with no terminal on the far side to add the carriage returns
       fontFamily: settings.fontFamily,
       fontSize: settings.fontSize,
       scrollback: settings.scrollback,
@@ -122,20 +124,21 @@ export class TerminalView {
       return true;
     });
     this.listenForDrops();
+    if (readOnly) this.term.write('\x1b[?25l');
   }
 
   mount(container: HTMLElement): void {
     container.appendChild(this.element);
   }
 
-  show(): void {
+  show(focus = true): void {
     this.element.classList.add('active');
     if (!this.opened) {
       this.term.open(this.element);
       this.opened = true;
     }
     this.fitNow();
-    this.term.focus();
+    if (focus) this.term.focus();
   }
 
   hide(): void {
@@ -258,7 +261,7 @@ export class TerminalView {
     const carriesFiles = (ev: DragEvent): boolean => !!ev.dataTransfer?.types.includes('Files');
     let depth = 0; // dragenter/leave fire for every child element crossed
     this.element.addEventListener('dragenter', (ev) => {
-      if (!carriesFiles(ev) || this.dead) return;
+      if (!carriesFiles(ev) || this.dead || this.readOnly) return;
       ev.preventDefault();
       if (depth++ > 0) return;
       const { path, sure } = this.cwd.current;
@@ -266,7 +269,7 @@ export class TerminalView {
       this.element.classList.add('drop-target');
     });
     this.element.addEventListener('dragover', (ev) => {
-      if (!carriesFiles(ev) || this.dead) return;
+      if (!carriesFiles(ev) || this.dead || this.readOnly) return;
       ev.preventDefault();
       ev.dataTransfer!.dropEffect = 'copy';
     });
@@ -276,7 +279,7 @@ export class TerminalView {
     this.element.addEventListener('drop', (ev) => {
       depth = 0;
       this.element.classList.remove('drop-target');
-      if (!carriesFiles(ev) || this.dead) return;
+      if (!carriesFiles(ev) || this.dead || this.readOnly) return;
       ev.preventDefault();
       const files = [...(ev.dataTransfer?.files ?? [])];
       if (files.length) this.hooks.onDropFiles(files);
@@ -301,6 +304,7 @@ export class TerminalView {
       this.term.clearSelection();
       return;
     }
+    if (this.readOnly) return;
     if (this.dead) return; // a pasted newline would otherwise read as "close tab"
     void this.hooks.readClipboard().then((text) => {
       if (text) this.term.paste(text);

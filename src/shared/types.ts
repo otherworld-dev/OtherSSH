@@ -32,6 +32,8 @@ export interface Settings {
   mcpPort: number;
   /** Bearer token MCP clients must send; main creates it the first time the server is turned on. */
   mcpToken?: string;
+  /** Show commands an AI runs in the background, live, in a read-only tab. */
+  mcpShowCommands: boolean;
 }
 
 /** What Settings shows about the MCP server. */
@@ -58,6 +60,11 @@ export type McpRendererRequest =
   | { kind: 'open'; profileId: string }
   | { kind: 'read'; sessionId: string; lines: number }
   | { kind: 'close'; sessionId: string };
+
+/** Part of a background command an AI is running, for the session's read-only "AI" tab. `text` is ready to print. */
+export type McpCommandEvent =
+  | { kind: 'start'; profileId: string; name: string; text: string }
+  | { kind: 'data' | 'end'; profileId: string; text: string };
 
 export type UpdateMode = 'auto' | 'ask' | 'off';
 export type UpdateChannel = 'stable' | 'beta';
@@ -229,6 +236,8 @@ export interface OtherSshApi {
   onMcpStatus(cb: (status: McpStatus) => void): () => void;
   /** An AI typed into this session: mark its tab for a moment. */
   onMcpActivity(cb: (sessionId: string) => void): () => void;
+  /** A background command an AI is running: show it in the session's AI tab. */
+  onMcpCommand(cb: (event: McpCommandEvent) => void): () => void;
   /** Main asks this window to do something for an AI assistant; answer with replyMcp. */
   onMcpRequest(cb: (requestId: number, request: McpRendererRequest) => void): () => void;
   replyMcp(requestId: number, ok: boolean, value: unknown): void;
